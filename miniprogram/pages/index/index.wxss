@@ -1,0 +1,194 @@
+.home { padding-bottom: 30rpx; }
+
+/* ============ 顶部：定位 + 搜索 ============ */
+.topbar {
+  background: #07c160;
+  padding: 12rpx 20rpx 18rpx;
+}
+.location {
+  display: flex;
+  align-items: center;
+  color: #fff;
+  padding: 6rpx 4rpx 14rpx;
+}
+.loc-icon { font-size: 26rpx; margin-right: 6rpx; }
+.loc-text { font-size: 28rpx; font-weight: 600; }
+.loc-switch {
+  font-size: 20rpx;
+  margin-left: 12rpx;
+  background: rgba(255, 255, 255, 0.25);
+  padding: 3rpx 12rpx;
+  border-radius: 18rpx;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+}
+.search-input {
+  flex: 1;
+  background: #fff;
+  border-radius: 40rpx;
+  padding: 0 28rpx;
+  height: 64rpx;
+  font-size: 26rpx;
+}
+.search-btn {
+  margin-left: 16rpx;
+  background: rgba(255, 255, 255, 0.92);
+  color: #07c160;
+  font-weight: 600;
+  border-radius: 32rpx;
+  padding: 0 30rpx;
+  height: 64rpx;
+  line-height: 64rpx;
+  font-size: 26rpx;
+}
+
+/* ============ 搜索历史 / 热搜 ============ */
+.quick {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 10rpx;
+  min-height: 46rpx;
+}
+.q-label { font-size: 20rpx; color: rgba(255, 255, 255, 0.85); margin-right: 12rpx; }
+.q-chip {
+  font-size: 22rpx;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 20rpx;
+  padding: 6rpx 18rpx;
+  margin: 6rpx 12rpx 0 0;
+  max-width: 200rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.q-clear {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 6rpx 0 0 auto;
+  text-decoration: underline;
+}
+
+/* ============ Banner ============ */
+.banner { height: 280rpx; margin: 20rpx; border-radius: 16rpx; overflow: hidden; }
+.banner-item { position: relative; height: 280rpx; border-radius: 16rpx; overflow: hidden; }
+.banner-hover { opacity: 0.88; }
+.banner-img { width: 100%; height: 280rpx; display: block; }
+.banner-text { position: absolute; left: 40rpx; top: 46rpx; color: #fff; }
+.b-title { font-size: 42rpx; font-weight: 700; text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.18); }
+.b-sub { font-size: 26rpx; margin-top: 12rpx; opacity: 0.95; }
+
+/* ============ 分类宫格 ============ */
+.cates {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 20rpx 20rpx;
+  padding: 24rpx 10rpx;
+}
+.cate { width: 25%; display: flex; flex-direction: column; align-items: center; padding: 10rpx 0 16rpx; }
+.cate-icon {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  font-size: 44rpx;
+  line-height: 88rpx;
+  text-align: center;
+}
+.cate-name { font-size: 23rpx; margin-top: 10rpx; color: #555; }
+
+/* ============ 限时秒杀 ============ */
+.seckill {
+  margin: 0 20rpx 20rpx;
+  background: linear-gradient(135deg, #fff5f2, #fff);
+  border-radius: 16rpx;
+  padding: 20rpx 0 22rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+.sk-head {
+  display: flex;
+  align-items: center;
+  padding: 0 24rpx 16rpx;
+}
+.sk-title { font-size: 30rpx; font-weight: 700; color: #ff5e3c; }
+.sk-timer { display: flex; align-items: center; margin-left: 18rpx; }
+.t-box {
+  background: #ff5e3c;
+  color: #fff;
+  font-size: 22rpx;
+  font-weight: 600;
+  padding: 3rpx 8rpx;
+  border-radius: 6rpx;
+  min-width: 40rpx;
+  text-align: center;
+}
+.t-dot { color: #ff5e3c; font-size: 22rpx; font-weight: 700; margin: 0 4rpx; }
+.sk-more { flex: 1; text-align: right; font-size: 23rpx; color: #999; }
+
+.sk-list { white-space: nowrap; padding: 0 18rpx; }
+.sk-item {
+  display: inline-block;
+  width: 160rpx;
+  margin-right: 16rpx;
+  vertical-align: top;
+}
+.sk-cover {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 12rpx;
+  background: #f5f5f5;
+}
+.sk-name {
+  font-size: 23rpx;
+  color: #333;
+  margin-top: 8rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+.sk-price { display: flex; align-items: baseline; justify-content: center; margin-top: 4rpx; }
+.sk-cur { color: #ff5e3c; font-size: 26rpx; font-weight: 700; }
+.sk-old { color: #c4c4c4; font-size: 19rpx; margin-left: 6rpx; text-decoration: line-through; }
+
+/* ============ 品质保障 ============ */
+.promise {
+  display: flex;
+  margin: 0 20rpx 20rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 22rpx 0;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+.p-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 21rpx;
+  color: #666;
+}
+.p-icon { font-size: 34rpx; margin-bottom: 6rpx; }
+
+/* ============ 优惠券条 ============ */
+.coupon-bar {
+  display: flex;
+  align-items: center;
+  margin: 0 20rpx 20rpx;
+  background: linear-gradient(135deg, #fff4e6, #ffe9cc);
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+}
+.c-left { font-size: 28rpx; font-weight: 600; color: #b26a00; }
+.c-mid { flex: 1; font-size: 24rpx; color: #8a5a00; margin-left: 16rpx; }
+.c-right { font-size: 24rpx; color: #fff; background: #ff9a44; border-radius: 24rpx; padding: 6rpx 20rpx; }
+.coupon-bar.claimed { background: linear-gradient(135deg, #f2f4f2, #e8ece8); }
+.c-right.done { background: #c8cdc8; color: #fff; }
+
+/* ============ 推荐 ============ */
+.section-title { font-size: 32rpx; font-weight: 600; padding: 10rpx 20rpx 16rpx; }
+.goods-grid { display: flex; flex-wrap: wrap; padding: 0 14rpx; }
+.grid-item { width: 50%; padding: 6rpx; box-sizing: border-box; }

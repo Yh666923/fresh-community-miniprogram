@@ -1,0 +1,23 @@
+<view class="admin">
+  <view class="header"><view class="h-title">反馈 / 需求（{{list.length}}）</view></view>
+
+  <view class="tabs">
+    <view class="tab {{current === item.key ? 'active' : ''}}" wx:for="{{tabs}}" wx:key="key" data-key="{{item.key}}" bindtap="switchTab">{{item.label}}</view>
+  </view>
+
+  <view class="list" wx:if="{{list.length}}">
+    <view class="fb-card" wx:for="{{list}}" wx:key="id">
+      <view class="fb-head">
+        <text class="fb-type">{{item.type}}</text>
+        <text class="fb-status {{item.status === 'handled' ? 'done' : ''}}">{{item.status === 'handled' ? '已处理' : '待处理'}}</text>
+      </view>
+      <view class="fb-user">{{item.userName}}</view>
+      <view class="fb-content">{{item.content}}</view>
+      <view class="fb-reply" wx:if="{{item.reply}}">我的回复：{{item.reply}}</view>
+      <view class="fb-ops">
+        <view class="btn primary" data-id="{{item.id}}" bindtap="reply">{{item.reply ? '重新回复' : '回复'}}</view>
+      </view>
+    </view>
+  </view>
+  <view class="empty" wx:else>暂无反馈</view>
+</view>

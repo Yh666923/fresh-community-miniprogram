@@ -1,0 +1,22 @@
+<view class="login">
+  <view class="brand">
+    <view class="logo">🥬</view>
+    <view class="title">鲜邻达 · 管理后台</view>
+    <view class="sub">社区生鲜配送系统运营端</view>
+  </view>
+
+  <view class="form card">
+    <view class="field">
+      <text class="label">管理员账号</text>
+      <input class="input" value="{{username}}" placeholder="请输入账号" bindinput="onInputUser" />
+    </view>
+    <view class="field">
+      <text class="label">密码</text>
+      <input class="input" value="{{password}}" password placeholder="请输入密码" bindinput="onInputPwd" />
+    </view>
+    <view class="btn-primary" bindtap="onLogin">登 录</view>
+    <view class="tip">演示账号：admin / admin123</view>
+  </view>
+
+  <view class="switch" bindtap="goUser">切换到买家端 →</view>
+</view>

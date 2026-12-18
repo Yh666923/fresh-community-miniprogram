@@ -1,0 +1,79 @@
+<view class="profile">
+  <view class="header">
+    <block wx:if="{{userInfo}}">
+      <image class="avatar" src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill" bindtap="goEdit" />
+      <view class="uinfo">
+        <view class="nickname" bindtap="goEdit">{{userInfo.nickname}}</view>
+        <view class="phone" wx:if="{{userInfo.phone}}">{{userInfo.phone}}</view>
+        <view class="phone link" wx:else bindtap="bindPhone">未绑定手机 · 点击绑定</view>
+      </view>
+    </block>
+    <view wx:else class="login-entry" bindtap="goLogin">
+      <image class="avatar" src="/images/default-avatar.png" mode="aspectFill" />
+      <view class="uinfo">
+        <view class="nickname">点击登录 / 注册</view>
+        <view class="phone">登录后可享新人优惠</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 我的订单 -->
+  <view class="card orders">
+    <view class="block-title">
+      <text>我的订单</text>
+      <text class="more" data-status="" bindtap="goOrders">全部订单 ›</text>
+    </view>
+    <view class="order-stats">
+      <view class="stat" data-status="" bindtap="goOrders"><text class="s-num">📋</text><text class="s-label">全部</text></view>
+      <view class="stat" data-status="pending_payment" bindtap="goOrders"><text class="s-num">💰</text><text class="s-label">待支付</text></view>
+      <view class="stat" data-status="paid" bindtap="goOrders"><text class="s-num">🚚</text><text class="s-label">待收货</text></view>
+      <view class="stat" data-status="completed" bindtap="goOrders"><text class="s-num">✅</text><text class="s-label">已完成</text></view>
+    </view>
+  </view>
+
+  <!-- 我的资产 -->
+  <view class="card assets">
+    <view class="asset" bindtap="goCoupon">
+      <text class="a-num">{{couponCount}}</text>
+      <text class="a-label">优惠券</text>
+    </view>
+    <view class="asset" bindtap="goFavorite">
+      <text class="a-num">{{favCount}}</text>
+      <text class="a-label">收藏商品</text>
+    </view>
+    <view class="asset" bindtap="goAddress">
+      <text class="a-num">📍</text>
+      <text class="a-label">收货地址</text>
+    </view>
+  </view>
+
+  <!-- 功能列表 -->
+  <view class="card menu">
+    <view class="menu-item" bindtap="goCoupon">
+      <text>🎫 我的优惠券</text>
+      <text class="mi-right">{{couponCount}} 张 ›</text>
+    </view>
+    <view class="menu-item" bindtap="goFavorite">
+      <text>❤️ 我的收藏</text>
+      <text class="mi-right">{{favCount}} 件 ›</text>
+    </view>
+    <view class="menu-item" bindtap="goAddress">
+      <text>📍 收货地址管理</text><text class="arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goFeedback">
+      <text>💬 意见反馈 / 需求</text><text class="arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="bindPhone">
+      <text>📱 绑定手机号</text><text class="arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goAdmin">
+      <text>🛠️ 管理端登录</text><text class="arrow">›</text>
+    </view>
+    <view class="menu-item" wx:if="{{userInfo}}" bindtap="logout">
+      <text class="logout">退出登录</text><text class="arrow">›</text>
+    </view>
+  </view>
+
+  <view class="coupon-tip" wx:if="{{couponCount}}">已领取 {{couponCount}} 张优惠券，下单时自动匹配可用</view>
+  <empty wx:if="{{!userInfo}}" text="登录后查看订单与优惠"></empty>
+</view>

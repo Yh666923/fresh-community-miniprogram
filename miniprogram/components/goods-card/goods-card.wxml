@@ -1,0 +1,23 @@
+<view class="goods-card" bindtap="onTap">
+  <!-- 商品图（本地 PNG） -->
+  <view class="cover">
+    <image class="cover-img" src="{{goods.image}}" mode="aspectFill" lazy-load="true" />
+    <view class="tag" wx:if="{{goods.tag}}">{{goods.tag}}</view>
+  </view>
+
+  <view class="info">
+    <view class="name">{{goods.name}}</view>
+    <view class="meta">
+      <text wx:if="{{goods.origin}}">{{goods.origin}}</text>
+      <text wx:if="{{goods.origin && goods.unit}}"> · </text>
+      <text wx:if="{{goods.unit}}">{{goods.unit}}</text>
+    </view>
+    <view class="bottom">
+      <view class="price-wrap">
+        <text class="price">{{goods.price}}</text>
+        <text class="origin-price" wx:if="{{hasDiscount}}">¥{{goods.originalPrice}}</text>
+      </view>
+      <text class="sales" wx:if="{{goods.sales}}">已售{{goods.sales}}</text>
+    </view>
+  </view>
+</view>

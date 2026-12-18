@@ -1,0 +1,10 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+  color: #999;
+}
+.icon { font-size: 80rpx; margin-bottom: 20rpx; }
+.text { font-size: 28rpx; }

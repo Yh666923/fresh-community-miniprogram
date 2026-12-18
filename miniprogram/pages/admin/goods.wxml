@@ -1,0 +1,115 @@
+<view class="admin">
+  <view class="header">
+    <view class="h-title">商品管理</view>
+    <view class="h-add" bindtap="openAdd">+ 新增</view>
+  </view>
+
+  <view class="search">
+    <input class="search-input" value="{{keyword}}" placeholder="搜索商品名称" bindinput="onSearch" bindconfirm="onSearchConfirm" />
+  </view>
+
+  <view class="list" wx:if="{{list.length}}">
+    <view class="g-item" wx:for="{{list}}" wx:key="id">
+      <view class="g-emoji">{{item.emoji || '🛒'}}</view>
+      <view class="g-main">
+        <view class="g-name">{{item.name}}</view>
+        <view class="g-sub">{{item.category}} · 库存 {{item.stock}} {{item.unit}}</view>
+        <view class="g-price">¥{{item.price}}<text class="g-old" wx:if="{{item.originalPrice}}"> ¥{{item.originalPrice}}</text></view>
+        <view class="g-rec" wx:if="{{item.isRecommend === 1}}">推荐</view>
+      </view>
+      <view class="g-ops">
+        <view class="op" data-id="{{item.id}}" bindtap="openEdit">编辑</view>
+        <view class="op del" data-id="{{item.id}}" bindtap="remove">删除</view>
+      </view>
+    </view>
+  </view>
+  <view class="empty" wx:else>暂无商品</view>
+
+  <!-- 新增/编辑表单 -->
+  <view class="mask" wx:if="{{showForm}}" bindtap="closeForm">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-title">{{editing ? '编辑商品' : '新增商品'}}</view>
+
+      <view class="f-row">
+        <text class="f-label">名称</text>
+        <input class="f-input" value="{{form.name}}" data-f="name" bindinput="onField" placeholder="商品名称" />
+      </view>
+
+      <view class="f-row col">
+        <text class="f-label">图片</text>
+        <view class="img-row">
+          <image wx:if="{{form.image}}" class="img-preview" src="{{form.image}}" mode="aspectFill" />
+          <view wx:else class="img-preview empty-img">无图</view>
+          <view class="img-ops">
+            <view class="img-btn primary" bindtap="chooseImage">📷 从相册选择</view>
+            <view class="img-btn" bindtap="togglePreset">{{showPreset ? '收起图库' : '🖼 内置图库'}}</view>
+          </view>
+        </view>
+        <block wx:if="{{showPreset}}">
+          <view class="preset-tabs">
+            <view class="pt {{presetCat === item ? 'on' : ''}}" wx:for="{{presetTabs}}" wx:key="*this"
+                  data-c="{{item}}" bindtap="pickPresetCat" hover-class="pt-hover">{{item}}</view>
+          </view>
+          <view class="preset-grid" wx:if="{{presetImages.length}}">
+            <view class="preset-item" wx:for="{{presetImages}}" wx:key="url"
+                  data-url="{{item.url}}" bindtap="pickPreset" hover-class="preset-hover">
+              <image class="preset-img {{form.image === item.url ? 'on' : ''}}" src="{{item.url}}" mode="aspectFill" lazy-load="true" />
+              <view class="preset-name">{{item.name}}</view>
+            </view>
+          </view>
+          <view class="preset-empty" wx:else>该分类暂无内置图片，可点「从相册选择」上传</view>
+        </block>
+      </view>
+
+      <view class="f-row">
+        <text class="f-label">分类</text>
+        <view class="cat-list">
+          <view class="cat {{form.category === item ? 'on' : ''}}" wx:for="{{categories}}" wx:key="*this" data-i="{{index}}" bindtap="onCat" hover-class="cat-hover">{{item}}</view>
+          <view class="cat add" bindtap="addCategory">＋ 新增分类</view>
+        </view>
+      </view>
+
+      <view class="f-row">
+        <text class="f-label">售价</text>
+        <input class="f-input" type="digit" value="{{form.price}}" data-f="price" bindinput="onField" placeholder="0" />
+      </view>
+      <view class="f-row">
+        <text class="f-label">原价</text>
+        <input class="f-input" type="digit" value="{{form.originalPrice}}" data-f="originalPrice" bindinput="onField" placeholder="选填" />
+      </view>
+      <view class="f-row">
+        <text class="f-label">库存</text>
+        <input class="f-input" type="number" value="{{form.stock}}" data-f="stock" bindinput="onField" placeholder="0" />
+      </view>
+      <view class="f-row">
+        <text class="f-label">单位</text>
+        <input class="f-input" value="{{form.unit}}" data-f="unit" bindinput="onField" placeholder="份/斤/盒" />
+      </view>
+      <view class="f-row">
+        <text class="f-label">产地</text>
+        <input class="f-input" value="{{form.origin}}" data-f="origin" bindinput="onField" placeholder="选填" />
+      </view>
+      <view class="f-row">
+        <text class="f-label">标签</text>
+        <input class="f-input" value="{{form.tag}}" data-f="tag" bindinput="onField" placeholder="如 新鲜直采" />
+      </view>
+      <view class="f-row">
+        <text class="f-label">图标</text>
+        <input class="f-input" value="{{form.emoji}}" data-f="emoji" bindinput="onField" placeholder="如 🥕（管理端列表展示）" />
+      </view>
+      <view class="f-row">
+        <text class="f-label">描述</text>
+        <textarea class="f-area" value="{{form.description}}" data-f="description" bindinput="onField" placeholder="选填" />
+      </view>
+      <view class="f-row">
+        <text class="f-label">推荐</text>
+        <switch checked="{{form.isRecommend}}" bindchange="onRecommend" />
+      </view>
+
+      <view class="sheet-ops">
+        <view class="sheet-btn ghost" bindtap="closeForm">取消</view>
+        <view class="sheet-btn primary" bindtap="save">保存</view>
+      </view>
+    </view>
+  </view>
+</view>

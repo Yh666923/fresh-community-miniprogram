@@ -1,0 +1,50 @@
+<view class="admin">
+  <view class="header">
+    <view class="h-title">优惠券管理</view>
+    <view class="h-add" bindtap="openAdd">+ 新增</view>
+  </view>
+
+  <view class="list" wx:if="{{list.length}}">
+    <view class="c-card" wx:for="{{list}}" wx:key="id">
+      <view class="c-left">
+        <view class="c-amount">¥{{item.amount}}</view>
+        <view class="c-th">满{{item.threshold}}可用</view>
+      </view>
+      <view class="c-main">
+        <view class="c-name">{{item.name}}</view>
+        <view class="c-sub">已领 {{item.claimed}} / {{item.total}}</view>
+      </view>
+      <view class="c-ops">
+        <view class="c-edit" data-id="{{item.id}}" bindtap="openEdit">编辑</view>
+        <view class="c-del" data-id="{{item.id}}" bindtap="remove">删除</view>
+      </view>
+    </view>
+  </view>
+  <view class="empty" wx:else>暂无优惠券</view>
+
+  <view class="mask" wx:if="{{showForm}}" bindtap="closeForm">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-title">{{editing ? '编辑优惠券' : '新增优惠券'}}</view>
+      <view class="f-row">
+        <text class="f-label">名称</text>
+        <input class="f-input" value="{{form.name}}" data-f="name" bindinput="onField" placeholder="如 满30减5" />
+      </view>
+      <view class="f-row">
+        <text class="f-label">面额</text>
+        <input class="f-input" type="digit" value="{{form.amount}}" data-f="amount" bindinput="onField" placeholder="5" />
+      </view>
+      <view class="f-row">
+        <text class="f-label">门槛</text>
+        <input class="f-input" type="digit" value="{{form.threshold}}" data-f="threshold" bindinput="onField" placeholder="30" />
+      </view>
+      <view class="f-row">
+        <text class="f-label">总量</text>
+        <input class="f-input" type="number" value="{{form.total}}" data-f="total" bindinput="onField" placeholder="100" />
+      </view>
+      <view class="sheet-ops">
+        <view class="sheet-btn ghost" bindtap="closeForm">取消</view>
+        <view class="sheet-btn primary" bindtap="save">保存</view>
+      </view>
+    </view>
+  </view>
+</view>

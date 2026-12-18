@@ -1,0 +1,36 @@
+.cate-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 10rpx;
+}
+.cate-cell {
+  width: calc(33.33% - 20rpx);
+  margin: 10rpx;
+  padding: 34rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #fff;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+.cate-cell:active { transform: scale(0.96); }
+.cate-icon {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  font-size: 60rpx;
+  line-height: 120rpx;
+  text-align: center;
+}
+.cate-name { margin-top: 16rpx; font-size: 28rpx; color: #333; }
+
+/* 新鲜承诺卡片 */
+.tip-card {
+  margin: 30rpx 20rpx;
+  padding: 28rpx 30rpx;
+  background: linear-gradient(135deg, #eafaf0, #d6f5e3);
+  border-radius: 16rpx;
+}
+.tip-title { font-size: 30rpx; font-weight: 600; color: #06a050; }
+.tip-text { font-size: 24rpx; color: #4a9e73; margin-top: 10rpx; }

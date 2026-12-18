@@ -1,0 +1,21 @@
+<view class="addr-list">
+  <view class="addr-item card" wx:for="{{list}}" wx:key="id"
+        bindtap="onSelect" data-id="{{item.id}}">
+    <view class="a-top">
+      <text class="a-name">{{item.receiver}}</text>
+      <text class="a-phone">{{item.phone}}</text>
+      <text class="a-default" wx:if="{{item.isDefault}}">默认</text>
+    </view>
+    <view class="a-detail">{{item.region}} {{item.detail}}</view>
+    <view class="a-ops" catchtap="onEdit" data-id="{{item.id}}">
+      <text class="op">编辑</text>
+      <text class="op" catchtap="onDelete" data-id="{{item.id}}">删除</text>
+    </view>
+  </view>
+
+  <empty wx:if="{{list.length === 0}}" text="还没有收货地址"></empty>
+
+  <view class="add-bar">
+    <view class="add-btn btn-primary" bindtap="onAdd">+ 新增收货地址</view>
+  </view>
+</view>

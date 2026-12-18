@@ -1,0 +1,163 @@
+.od { padding: 20rpx 20rpx 160rpx; }
+
+/* ============ 状态卡 ============ */
+.status-card {
+  background: linear-gradient(135deg, #07c160, #3fd07e);
+  border-radius: 16rpx;
+  padding: 36rpx 28rpx 28rpx;
+  margin-bottom: 20rpx;
+  color: #fff;
+  box-shadow: 0 6rpx 20rpx rgba(7, 193, 96, 0.25);
+}
+.st-title { font-size: 40rpx; font-weight: 600; }
+.st-tip { font-size: 24rpx; opacity: 0.9; margin-top: 10rpx; line-height: 1.5; }
+
+/* 时间线 */
+.timeline {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40rpx;
+  position: relative;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 9rpx;
+  height: 2rpx;
+  background: rgba(255, 255, 255, 0.35);
+}
+.tl-node {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+}
+.tl-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  margin-bottom: 12rpx;
+}
+.tl-node.done .tl-dot { background: #fff; }
+.tl-node.active .tl-dot {
+  background: #fff;
+  box-shadow: 0 0 0 8rpx rgba(255, 255, 255, 0.3);
+}
+.tl-label { font-size: 20rpx; opacity: 0.85; }
+.tl-node.done .tl-label, .tl-node.active .tl-label { opacity: 1; font-weight: 500; }
+
+/* ============ 地址 ============ */
+.addr { display: flex; align-items: flex-start; }
+.a-icon { font-size: 36rpx; margin-right: 16rpx; line-height: 1.3; }
+.a-main { flex: 1; }
+.a-line1 { display: flex; align-items: center; }
+.a-name { font-size: 30rpx; font-weight: 600; margin-right: 16rpx; }
+.a-phone { font-size: 26rpx; color: #666; }
+.a-line2 { font-size: 25rpx; color: #666; margin-top: 8rpx; line-height: 1.5; }
+
+/* ============ 商品清单 ============ */
+.card-title { font-size: 28rpx; font-weight: 600; margin-bottom: 20rpx; }
+.c-sub { font-size: 22rpx; color: #999; font-weight: 400; margin-left: 8rpx; }
+
+.g-item {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #f2f2f2;
+}
+.g-item:last-child { border-bottom: none; padding-bottom: 0; }
+.g-img {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 12rpx;
+  background: #f5f5f5;
+  flex-shrink: 0;
+  margin-right: 18rpx;
+}
+.g-info { flex: 1; min-width: 0; }
+.g-name {
+  font-size: 27rpx;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.g-spec { font-size: 22rpx; color: #999; margin-top: 8rpx; }
+.g-row { display: flex; align-items: baseline; margin-top: 10rpx; }
+.g-price { color: #fa3534; font-size: 26rpx; font-weight: 600; }
+.g-qty { color: #999; font-size: 22rpx; margin-left: 12rpx; }
+.g-sub { font-size: 27rpx; font-weight: 600; color: #333; margin-left: 12rpx; }
+
+/* ============ 金额 ============ */
+.am-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 26rpx;
+  padding: 12rpx 0;
+}
+.am-k { color: #666; }
+.am-v { color: #333; }
+.am-cut { color: #fa3534; }
+.am-free { color: #07c160; }
+.am-total {
+  border-top: 1rpx solid #f2f2f2;
+  margin-top: 8rpx;
+  padding-top: 20rpx;
+}
+.am-pay { color: #fa3534; font-size: 36rpx; font-weight: 700; }
+.am-pay::before { content: '¥'; font-size: 24rpx; font-weight: 600; }
+
+/* ============ 订单信息 ============ */
+.i-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  font-size: 25rpx;
+  padding: 12rpx 0;
+}
+.i-k { color: #999; flex-shrink: 0; margin-right: 24rpx; }
+.i-v { color: #333; text-align: right; word-break: break-all; }
+.i-v.link { color: #07c160; }
+
+.gap { height: 20rpx; }
+
+/* ============ 底部操作栏 ============ */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20rpx;
+  padding: 18rpx 24rpx;
+  padding-bottom: calc(18rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+.bb-btn {
+  min-width: 200rpx;
+  height: 76rpx;
+  line-height: 76rpx;
+  padding: 0 32rpx;
+  border-radius: 38rpx;
+  font-size: 28rpx;
+  text-align: center;
+}
+.bb-btn.ghost {
+  background: #fff;
+  color: #07c160;
+  border: 1rpx solid #07c160;
+}
+.bb-btn.primary {
+  background: linear-gradient(135deg, #07c160, #3fd07e);
+  color: #fff;
+  font-weight: 500;
+}

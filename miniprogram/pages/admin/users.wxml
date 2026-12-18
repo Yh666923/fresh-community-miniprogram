@@ -1,0 +1,19 @@
+<view class="admin">
+  <view class="header"><view class="h-title">用户管理（{{list.length}}）</view></view>
+
+  <view class="list" wx:if="{{list.length}}">
+    <view class="u-item" wx:for="{{list}}" wx:key="id">
+      <image class="u-avatar" src="{{item.avatarUrl}}" mode="aspectFill" />
+      <view class="u-main">
+        <view class="u-name">{{item.nickname}}</view>
+        <view class="u-sub" wx:if="{{item.phone}}">手机 {{item.phone}}</view>
+        <view class="u-sub" wx:else>未绑定手机</view>
+      </view>
+      <view class="u-ops">
+        <view class="u-btn edit" data-id="{{item.id}}" bindtap="edit">编辑</view>
+        <view class="u-btn del" data-id="{{item.id}}" bindtap="remove">删除</view>
+      </view>
+    </view>
+  </view>
+  <view class="empty" wx:else>暂无用户</view>
+</view>

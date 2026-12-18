@@ -1,0 +1,102 @@
+<view class="od" wx:if="{{order}}">
+  <!-- 状态卡：状态 + 提示 + 时间线 -->
+  <view class="status-card">
+    <view class="st-title">{{statusText}}</view>
+    <view class="st-tip">{{statusTip}}</view>
+    <view class="timeline">
+      <view class="tl-node {{item.done ? 'done' : ''}} {{item.active ? 'active' : ''}}" wx:for="{{order.timeline}}" wx:key="label">
+        <view class="tl-dot"></view>
+        <view class="tl-label">{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 收货地址 -->
+  <view class="card addr" wx:if="{{order.addressSnapshot}}">
+    <text class="a-icon">📍</text>
+    <view class="a-main">
+      <view class="a-line1">
+        <text class="a-name">{{order.addressSnapshot.receiver}}</text>
+        <text class="a-phone">{{order.addressSnapshot.phone}}</text>
+      </view>
+      <view class="a-line2">{{order.addressSnapshot.region}}{{order.addressSnapshot.detail}}</view>
+    </view>
+  </view>
+
+  <!-- 商品清单 -->
+  <view class="card">
+    <view class="card-title">商品清单 <text class="c-sub">共 {{order.totalQuantity}} 件</text></view>
+    <view class="g-item" wx:for="{{order.items}}" wx:key="goodsId" data-id="{{item.goodsId}}" bindtap="onTapGoods">
+      <image class="g-img" src="{{item.image}}" mode="aspectFill" lazy-load="true" />
+      <view class="g-info">
+        <view class="g-name">{{item.goodsName}}</view>
+        <view class="g-spec" wx:if="{{item.spec}}">{{item.spec}}</view>
+        <view class="g-row">
+          <text class="g-price">¥{{item.price}}</text>
+          <text class="g-qty">x{{item.quantity}}</text>
+        </view>
+      </view>
+      <view class="g-sub">¥{{item.subtotal}}</view>
+    </view>
+  </view>
+
+  <!-- 金额明细 -->
+  <view class="card">
+    <view class="am-row"><text class="am-k">商品总额</text><text class="am-v">¥{{order.goodsAmount}}</text></view>
+    <view class="am-row" wx:if="{{order.couponAmount > 0}}">
+      <text class="am-k">优惠券抵扣</text><text class="am-v am-cut">-¥{{order.couponAmount}}</text>
+    </view>
+    <view class="am-row"><text class="am-k">配送费</text><text class="am-v am-free">免运费</text></view>
+    <view class="am-row am-total">
+      <text class="am-k">实付款</text><text class="am-pay">¥{{order.totalAmount}}</text>
+    </view>
+  </view>
+
+  <!-- 订单信息 -->
+  <view class="card">
+    <view class="card-title">订单信息</view>
+    <view class="i-row">
+      <text class="i-k">订单号</text>
+      <text class="i-v link" bindtap="copyOrderNo">{{order.orderNo}} ⧉</text>
+    </view>
+    <view class="i-row"><text class="i-k">下单时间</text><text class="i-v">{{createdText}}</text></view>
+    <view class="i-row" wx:if="{{order.deliveryTime}}"><text class="i-k">配送时段</text><text class="i-v">{{order.deliveryTime}}</text></view>
+    <view class="i-row" wx:if="{{order.remark}}"><text class="i-k">订单备注</text><text class="i-v">{{order.remark}}</text></view>
+  </view>
+
+  <!-- 售后信息 -->
+  <view class="card" wx:if="{{order.aftersale}}">
+    <view class="card-title">售后信息</view>
+    <view class="i-row"><text class="i-k">售后类型</text><text class="i-v">{{order.aftersale.type === 'refund' ? '仅退款' : (order.aftersale.type === 'return' ? '退货退款' : '换货')}}</text></view>
+    <view class="i-row"><text class="i-k">售后原因</text><text class="i-v">{{order.aftersale.reason}}</text></view>
+    <view class="i-row" wx:if="{{order.aftersale.desc}}"><text class="i-k">问题描述</text><text class="i-v">{{order.aftersale.desc}}</text></view>
+    <view class="i-row">
+      <text class="i-k">处理状态</text>
+      <text class="i-v">{{order.aftersale.status === 'pending' ? '待处理' : (order.aftersale.status === 'approved' ? '已同意退款' : '已驳回')}}</text>
+    </view>
+    <view class="i-row" wx:if="{{order.aftersale.reply}}"><text class="i-k">客服回复</text><text class="i-v">{{order.aftersale.reply}}</text></view>
+  </view>
+
+  <!-- 取消原因 -->
+  <view class="card" wx:if="{{order.cancelReason}}">
+    <view class="card-title">取消原因</view>
+    <view class="i-row"><text class="i-k">原因</text><text class="i-v">{{order.cancelReason}}</text></view>
+  </view>
+
+  <view class="gap"></view>
+</view>
+
+<empty wx:if="{{!loading && !order}}" text="订单不存在或已被删除"></empty>
+
+<!-- 底部操作栏 -->
+<view class="bottom-bar" wx:if="{{order && (canPay || canCancel || canConfirm || canAftersale)}}">
+  <view class="bb-btn ghost" wx:if="{{canCancel}}" bindtap="onCancel">取消订单</view>
+  <view class="bb-btn ghost" wx:if="{{canAftersale}}" bindtap="onAftersale">申请售后</view>
+  <view class="bb-btn primary" wx:if="{{canPay}}" bindtap="onPay">去支付 ¥{{order.totalAmount}}</view>
+  <view class="bb-btn primary" wx:if="{{canConfirm}}" bindtap="onConfirm">确认收货</view>
+</view>
+
+<!-- 无操作按钮时给个回首页入口 -->
+<view class="bottom-bar" wx:if="{{order && !canPay && !canCancel && !canConfirm && !canAftersale}}">
+  <view class="bb-btn ghost" bindtap="goHome">返回首页</view>
+</view>

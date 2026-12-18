@@ -1,0 +1,16 @@
+{
+  "name": "fresh-community-server",
+  "version": "1.0.0",
+  "description": "社区生鲜配送系统后端",
+  "private": true,
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "start:mysql": "cross-env DB_DRIVER=mysql node app.js",
+    "init:mysql": "node scripts/init-mysql.js",
+    "migrate:json-to-mysql": "node scripts/migrate-json-to-mysql.js"
+  },
+  "dependencies": {
+    "sync-mysql": "^3.0.0"
+  }
+}

@@ -1,0 +1,26 @@
+<view class="fav-page">
+  <view class="fav-tip" wx:if="{{list.length}}">共 {{list.length}} 件收藏商品 · 长按或点「移除」可取消</view>
+
+  <view class="fav-item" wx:for="{{list}}" wx:key="id">
+    <view class="f-img" data-id="{{item.id}}" bindtap="onTapGoods">
+      <image wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill" lazy-load="true" />
+      <text wx:else class="f-emoji">{{item.emoji || '🛒'}}</text>
+    </view>
+    <view class="f-info" data-id="{{item.id}}" bindtap="onTapGoods">
+      <view class="f-name">{{item.name}}</view>
+      <view class="f-meta">
+        <text wx:if="{{item.origin}}">{{item.origin}}</text>
+        <text wx:if="{{item.origin && item.unit}}"> · </text>
+        <text wx:if="{{item.unit}}">{{item.unit}}</text>
+      </view>
+      <view class="f-bottom">
+        <text class="f-price">¥{{item.price}}</text>
+        <text class="f-old" wx:if="{{item.originalPrice}}">¥{{item.originalPrice}}</text>
+      </view>
+    </view>
+    <view class="f-remove" data-id="{{item.id}}" bindtap="onRemove">移除</view>
+  </view>
+
+  <empty wx:if="{{list.length === 0}}" text="还没有收藏商品，去逛逛吧"></empty>
+  <view class="go-home" wx:if="{{list.length === 0}}" bindtap="goHome">去首页逛逛</view>
+</view>

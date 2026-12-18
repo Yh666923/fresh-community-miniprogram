@@ -1,0 +1,20 @@
+<view class="list-page">
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索商品" value="{{keyword}}" bindinput="onInput" bindconfirm="onSearch" confirm-type="search" />
+    <view class="search-btn" bindtap="onSearch">搜索</view>
+  </view>
+
+  <view class="sort-bar">
+    <view class="sort-item {{sort === '' ? 'active' : ''}}" data-sort="" bindtap="onSort">综合</view>
+    <view class="sort-item {{sort === 'price_asc' ? 'active' : ''}}" data-sort="price_asc" bindtap="onSort">价低</view>
+    <view class="sort-item {{sort === 'price_desc' ? 'active' : ''}}" data-sort="price_desc" bindtap="onSort">价高</view>
+    <view class="sort-item {{sort === 'sales_desc' ? 'active' : ''}}" data-sort="sales_desc" bindtap="onSort">销量</view>
+  </view>
+
+  <view class="goods-grid">
+    <goods-card wx:for="{{list}}" wx:key="id" goods="{{item}}" class="grid-item"></goods-card>
+  </view>
+
+  <view class="footer-tip" wx:if="{{finished && list.length}}">— 没有更多了 —</view>
+  <empty wx:if="{{list.length === 0 && !loading}}" text="暂无商品"></empty>
+</view>

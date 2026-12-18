@@ -1,0 +1,14 @@
+<view class="category">
+  <view class="page-title">商品分类</view>
+  <view class="cate-grid">
+    <view class="cate-cell" wx:for="{{categories}}" wx:key="name" data-cat="{{item.name}}" bindtap="onTap">
+      <view class="cate-icon" style="background:{{item.bg}}">{{item.icon}}</view>
+      <view class="cate-name">{{item.name}}</view>
+    </view>
+  </view>
+
+  <view class="tip-card">
+    <view class="tip-title">🌱 每日新鲜承诺</view>
+    <view class="tip-text">凌晨采购 · 冷链直送 · 不满意包退换</view>
+  </view>
+</view>

@@ -1,0 +1,42 @@
+.admin { padding: 24rpx; background: #f5f5f5; min-height: 100vh; box-sizing: border-box; }
+.header { display: flex; justify-content: space-between; align-items: center; padding: 8rpx 8rpx 24rpx; }
+.h-title { font-size: 36rpx; font-weight: 700; color: #222; }
+.h-logout { font-size: 26rpx; color: #07c160; }
+
+.cards { display: flex; flex-wrap: wrap; }
+.stat {
+  width: 50%;
+  box-sizing: border-box;
+  padding: 8rpx;
+}
+.stat > view {
+  background: #fff;
+  border-radius: 18rpx;
+  padding: 32rpx 24rpx;
+  text-align: center;
+  box-shadow: 0 6rpx 20rpx rgba(0,0,0,0.04);
+}
+.stat .num { font-size: 44rpx; font-weight: 700; color: #07c160; }
+.stat .lab { font-size: 24rpx; color: #888; margin-top: 8rpx; }
+
+.section-title { font-size: 28rpx; color: #333; font-weight: 600; margin: 32rpx 8rpx 16rpx; }
+.status { display: flex; flex-wrap: wrap; background: #fff; border-radius: 18rpx; padding: 20rpx; }
+.s-item { width: 33.33%; text-align: center; padding: 16rpx 0; }
+.s-num { display: block; font-size: 34rpx; font-weight: 700; color: #ff6b35; }
+.s-lab { font-size: 24rpx; color: #888; }
+
+.grid { display: flex; flex-wrap: wrap; }
+.g-item {
+  width: 50%;
+  box-sizing: border-box;
+  padding: 10rpx;
+}
+.g-item > view {
+  background: #fff;
+  border-radius: 18rpx;
+  padding: 40rpx 0;
+  text-align: center;
+  box-shadow: 0 6rpx 20rpx rgba(0,0,0,0.04);
+}
+.g-icon { font-size: 60rpx; }
+.g-text { font-size: 28rpx; color: #333; margin-top: 12rpx; }

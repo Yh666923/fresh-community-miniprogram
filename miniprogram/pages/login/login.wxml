@@ -1,0 +1,53 @@
+<view class="login">
+  <view class="logo">🥬</view>
+  <view class="app-name">鲜邻达</view>
+  <view class="slogan">社区生鲜 · 当日直达</view>
+
+  <!-- 登录 / 注册 切换 -->
+  <view class="tabs">
+    <view class="tab {{mode === 'login' ? 'active' : ''}}" data-mode="login" bindtap="switchMode">登录</view>
+    <view class="tab {{mode === 'register' ? 'active' : ''}}" data-mode="register" bindtap="switchMode">注册</view>
+  </view>
+
+  <view class="form">
+    <!-- 登录 -->
+    <block wx:if="{{mode === 'login'}}">
+      <view class="f-row">
+        <text class="f-icon">👤</text>
+        <input class="f-input" value="{{account}}" data-f="account" bindinput="onInput" placeholder="账号名 / 手机号" />
+      </view>
+      <view class="f-row">
+        <text class="f-icon">🔒</text>
+        <input class="f-input" password="{{true}}" value="{{password}}" data-f="password" bindinput="onInput" placeholder="密码" />
+      </view>
+    </block>
+
+    <!-- 注册 -->
+    <block wx:else>
+      <view class="f-row">
+        <text class="f-icon">👤</text>
+        <input class="f-input" value="{{username}}" data-f="username" bindinput="onInput" placeholder="账号名（登录用）" />
+      </view>
+      <view class="f-row">
+        <text class="f-icon">📱</text>
+        <input class="f-input" type="number" maxlength="11" value="{{phone}}" data-f="phone" bindinput="onInput" placeholder="手机号" />
+      </view>
+      <view class="f-row">
+        <text class="f-icon">🔒</text>
+        <input class="f-input" password="{{true}}" value="{{password}}" data-f="password" bindinput="onInput" placeholder="密码（至少 6 位）" />
+      </view>
+      <view class="f-row">
+        <text class="f-icon">📝</text>
+        <input class="f-input" value="{{nickname}}" data-f="nickname" bindinput="onInput" placeholder="昵称（可选）" />
+      </view>
+    </block>
+
+    <button class="submit-btn btn-primary" loading="{{loading}}" bindtap="submit">
+      {{mode === 'login' ? '登 录' : '注 册'}}
+    </button>
+  </view>
+
+  <view class="tip">登录即表示同意《用户协议》与《隐私政策》</view>
+
+  <view class="admin-entry" bindtap="goAdmin">管理员登录 ›</view>
+</view>

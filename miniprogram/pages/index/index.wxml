@@ -1,0 +1,95 @@
+<view class="home">
+  <!-- 顶部：社区定位 + 搜索 -->
+  <view class="topbar">
+    <view class="location" bindtap="onSwitchStore">
+      <text class="loc-icon">📍</text>
+      <text class="loc-text">{{storeName}}</text>
+      <text class="loc-switch">切换 ▾</text>
+    </view>
+    <view class="search-bar">
+      <input class="search-input" placeholder="搜索生鲜好物" value="{{keyword}}" bindinput="onInput" bindconfirm="onSearch" confirm-type="search" />
+      <view class="search-btn" bindtap="onSearch">搜索</view>
+    </view>
+
+    <!-- 搜索历史 / 热搜词 -->
+    <view class="quick">
+      <block wx:if="{{history.length}}">
+        <text class="q-label">最近</text>
+        <view class="q-chip" wx:for="{{history}}" wx:key="*this" data-kw="{{item}}" bindtap="onTapWord">{{item}}</view>
+        <text class="q-clear" bindtap="clearHistory">清空</text>
+      </block>
+      <block wx:else>
+        <text class="q-label">热搜</text>
+        <view class="q-chip" wx:for="{{hotWords}}" wx:key="*this" data-kw="{{item}}" bindtap="onTapWord">{{item}}</view>
+      </block>
+    </view>
+  </view>
+
+  <!-- Banner 轮播（本地图片） -->
+  <swiper class="banner" indicator-dots autoplay circular interval="3500" indicator-active-color="#ffffff">
+    <swiper-item wx:for="{{banners}}" wx:key="id">
+      <view class="banner-item" data-link="{{item.link}}" bindtap="onTapBanner" hover-class="banner-hover">
+        <image class="banner-img" src="{{item.image}}" mode="aspectFill" />
+        <view class="banner-text">
+          <view class="b-title">{{item.title}}</view>
+          <view class="b-sub">{{item.sub}}</view>
+        </view>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 分类宫格 -->
+  <view class="cates card">
+    <view class="cate" wx:for="{{categories}}" wx:key="name" data-cat="{{item.name}}" bindtap="onTapCategory">
+      <view class="cate-icon" style="background:{{item.bg}}">{{item.emoji}}</view>
+      <view class="cate-name">{{item.name}}</view>
+    </view>
+  </view>
+
+  <!-- 限时秒杀 -->
+  <view class="seckill" wx:if="{{seckill.length}}">
+    <view class="sk-head">
+      <text class="sk-title">⚡ 限时秒杀</text>
+      <view class="sk-timer">
+        <text class="t-box">{{timer.hh}}</text>
+        <text class="t-dot">:</text>
+        <text class="t-box">{{timer.mm}}</text>
+        <text class="t-dot">:</text>
+        <text class="t-box">{{timer.ss}}</text>
+      </view>
+      <text class="sk-more" bindtap="onTapMore">更多 ›</text>
+    </view>
+    <scroll-view class="sk-list" scroll-x enable-flex>
+      <view class="sk-item" wx:for="{{seckill}}" wx:key="id" data-id="{{item.id}}" bindtap="onTapGoods">
+        <image class="sk-cover" src="{{item.image}}" mode="aspectFill" lazy-load="true" />
+        <view class="sk-name">{{item.name}}</view>
+        <view class="sk-price">
+          <text class="sk-cur">¥{{item.price}}</text>
+          <text class="sk-old" wx:if="{{item.originalPrice}}">¥{{item.originalPrice}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 品质保障 -->
+  <view class="promise">
+    <view class="p-item"><text class="p-icon">🚚</text><text>产地直发</text></view>
+    <view class="p-item"><text class="p-icon">❄️</text><text>冷链配送</text></view>
+    <view class="p-item"><text class="p-icon">⏰</text><text>当日送达</text></view>
+    <view class="p-item"><text class="p-icon">✅</text><text>坏果包赔</text></view>
+  </view>
+
+  <!-- 优惠券领取 -->
+  <view class="coupon-bar {{couponClaimed ? 'claimed' : ''}}" bindtap="onTapCoupon">
+    <text class="c-left">🎁 新人福利</text>
+    <text class="c-mid">{{couponClaimed ? '新人无门槛券已领取，去券包查看' : couponText}}</text>
+    <text class="c-right {{couponClaimed ? 'done' : ''}}">{{couponClaimed ? '已领取 ›' : '立即领取 ›'}}</text>
+  </view>
+
+  <!-- 推荐商品 -->
+  <view class="section-title">🔥 社区推荐</view>
+  <view class="goods-grid">
+    <goods-card wx:for="{{recommend}}" wx:key="id" goods="{{item}}" class="grid-item"></goods-card>
+  </view>
+  <empty wx:if="{{recommend.length === 0}}" text="暂无推荐商品"></empty>
+</view>

@@ -1,0 +1,53 @@
+<view class="coupon-page">
+  <!-- 顶部 tabs -->
+  <view class="tabs">
+    <view class="tab {{tab === 'all' ? 'active' : ''}}" data-tab="all" bindtap="switchTab">可领取 ({{all.length}})</view>
+    <view class="tab {{tab === 'mine' ? 'active' : ''}}" data-tab="mine" bindtap="switchTab">我的券包 ({{mine.length}})</view>
+  </view>
+
+  <!-- 可领取 -->
+  <block wx:if="{{tab === 'all'}}">
+    <view class="ticket {{item.claimed ? 'used' : (item.soldOut ? 'soldout' : '')}}" wx:for="{{all}}" wx:key="id">
+      <view class="t-left">
+        <view class="t-amount"><text class="t-unit">¥</text>{{item.amount}}</view>
+        <view class="t-cond">{{item.thresholdText}}</view>
+      </view>
+      <view class="t-mid">
+        <view class="t-name">{{item.name}}</view>
+        <view class="t-valid">{{item.validText}}</view>
+      </view>
+      <view class="t-right">
+        <view wx:if="{{item.soldOut && !item.claimed}}" class="t-btn disabled">已抢光</view>
+        <view wx:elif="{{!item.claimed}}" class="t-btn" data-id="{{item.id}}" bindtap="claim">领取</view>
+        <view wx:elif="{{item.used}}" class="t-btn disabled">已使用</view>
+        <view wx:else class="t-btn owned">已领取</view>
+      </view>
+    </view>
+    <empty wx:if="{{all.length === 0}}" text="暂无可领取的优惠券"></empty>
+  </block>
+
+  <!-- 我的券包 -->
+  <block wx:else>
+    <view class="ticket mine" wx:for="{{mine}}" wx:key="id">
+      <view class="t-left">
+        <view class="t-amount"><text class="t-unit">¥</text>{{item.amount}}</view>
+        <view class="t-cond">{{item.thresholdText}}</view>
+      </view>
+      <view class="t-mid">
+        <view class="t-name">{{item.name}}</view>
+        <view class="t-valid">{{item.validText}}</view>
+      </view>
+      <view class="t-right">
+        <view class="t-btn use" bindtap="useCoupon">去使用</view>
+      </view>
+    </view>
+    <empty wx:if="{{mine.length === 0}}" text="还没有优惠券，去领一张吧"></empty>
+  </block>
+
+  <view class="tips">
+    <view class="tips-title">使用说明</view>
+    <view class="tips-item">1. 每张优惠券仅限使用一次，不可叠加。</view>
+    <view class="tips-item">2. 订单金额需满足门槛条件方可抵扣。</view>
+    <view class="tips-item">3. 优惠券不找零、不可兑换现金。</view>
+  </view>
+</view>

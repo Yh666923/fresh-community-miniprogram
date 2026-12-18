@@ -1,0 +1,47 @@
+.as-page { padding: 20rpx; background: #f5f6f5; min-height: 100vh; box-sizing: border-box; }
+
+.card {
+  background: #fff;
+  border-radius: 18rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+/* 订单摘要 */
+.ob-no { font-size: 24rpx; color: #999; margin-bottom: 16rpx; }
+.ob-items { display: flex; flex-direction: column; }
+.ob-item { display: flex; align-items: center; padding: 8rpx 0; }
+.ob-thumb { width: 72rpx; height: 72rpx; border-radius: 10rpx; background: #f2f2f2; margin-right: 16rpx; flex-shrink: 0; }
+.ob-name { flex: 1; font-size: 27rpx; color: #333; }
+.ob-qty { font-size: 24rpx; color: #999; }
+.ob-total { text-align: right; font-size: 26rpx; color: #666; margin-top: 12rpx; }
+
+.sec-title { font-size: 28rpx; font-weight: 600; color: #333; margin-bottom: 18rpx; }
+.req { color: #fa5151; }
+
+.chips { display: flex; flex-wrap: wrap; }
+.chip {
+  padding: 14rpx 30rpx;
+  background: #f4f5f4;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  color: #555;
+  margin: 0 16rpx 16rpx 0;
+  border: 1rpx solid transparent;
+}
+.chip.active {
+  background: #eafaf0;
+  color: #07c160;
+  border-color: #07c160;
+}
+
+.desc {
+  width: 100%;
+  min-height: 160rpx;
+  font-size: 27rpx;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+.submit-wrap { padding: 20rpx 0 40rpx; }
+.submit-btn { width: 100%; height: 92rpx; line-height: 92rpx; border-radius: 46rpx; font-size: 32rpx; }

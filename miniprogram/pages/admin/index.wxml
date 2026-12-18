@@ -1,0 +1,55 @@
+<view class="admin">
+  <view class="header">
+    <view class="h-title">数据看板</view>
+    <view class="h-logout" bindtap="logout">退出</view>
+  </view>
+
+  <view class="cards" wx:if="{{stats}}">
+    <view class="stat">
+      <view class="num">{{stats.userCount}}</view>
+      <view class="lab">用户数</view>
+    </view>
+    <view class="stat">
+      <view class="num">{{stats.goodsCount}}</view>
+      <view class="lab">商品数</view>
+    </view>
+    <view class="stat">
+      <view class="num">{{stats.orderCount}}</view>
+      <view class="lab">订单数</view>
+    </view>
+    <view class="stat">
+      <view class="num">¥{{stats.gmv}}</view>
+      <view class="lab">成交额</view>
+    </view>
+  </view>
+
+  <view class="section-title">订单状态分布</view>
+  <view class="status" wx:if="{{stats}}">
+    <view class="s-item" wx:for="{{statusList}}" wx:key="key" wx:if="{{stats.byStatus[item.key] > 0}}">
+      <text class="s-num">{{stats.byStatus[item.key]}}</text>
+      <text class="s-lab">{{item.label}}</text>
+    </view>
+  </view>
+
+  <view class="section-title">快捷管理</view>
+  <view class="grid">
+    <view class="g-item" data-url="/pages/admin/goods" bindtap="go">
+      <view class="g-icon">📦</view><view class="g-text">商品管理</view>
+    </view>
+    <view class="g-item" data-url="/pages/admin/orders" bindtap="go">
+      <view class="g-icon">🧾</view><view class="g-text">订单管理</view>
+    </view>
+    <view class="g-item" data-url="/pages/admin/users" bindtap="go">
+      <view class="g-icon">👥</view><view class="g-text">用户管理</view>
+    </view>
+    <view class="g-item" data-url="/pages/admin/coupons" bindtap="go">
+      <view class="g-icon">🎟️</view><view class="g-text">优惠券</view>
+    </view>
+    <view class="g-item" data-url="/pages/admin/aftersales" bindtap="go">
+      <view class="g-icon">🛠️</view><view class="g-text">售后处理</view>
+    </view>
+    <view class="g-item" data-url="/pages/admin/feedback" bindtap="go">
+      <view class="g-icon">💬</view><view class="g-text">反馈/需求</view>
+    </view>
+  </view>
+</view>

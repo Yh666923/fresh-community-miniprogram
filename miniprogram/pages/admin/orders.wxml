@@ -1,0 +1,31 @@
+<view class="admin">
+  <view class="tabs">
+    <view class="tab {{tab === t.key ? 'on' : ''}}" wx:for="{{tabs}}" wx:key="key" data-key="{{t.key}}" bindtap="onTab">{{t.label}}</view>
+  </view>
+
+  <view class="list" wx:if="{{list.length}}">
+    <view class="o-card" wx:for="{{list}}" wx:key="orderNo">
+      <view class="o-top">
+        <text class="o-no">订单 {{item.orderNo}}</text>
+        <text class="o-status">{{statusLabel[item.status]}}</text>
+      </view>
+      <view class="o-items">
+        <view class="o-item" wx:for="{{item.items}}" wx:for-item="it" wx:key="goodsId">
+          <text class="o-name">{{it.goodsName}}</text>
+          <text class="o-spec" wx:if="{{it.spec}}">{{it.spec}}</text>
+          <text class="o-qty">x{{it.quantity}}</text>
+        </view>
+      </view>
+      <view class="o-bottom">
+        <text class="o-total">合计 ¥{{item.totalAmount}} · 共 {{item.totalQuantity}} 件</text>
+        <view class="o-ops" wx:if="{{item.status === 'paid'}}">
+          <view class="o-btn" data-no="{{item.orderNo}}" bindtap="ship">发货</view>
+        </view>
+        <view class="o-ops" wx:if="{{item.status === 'shipped'}}">
+          <view class="o-btn" data-no="{{item.orderNo}}" bindtap="complete">确认收货</view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="empty" wx:else>暂无订单</view>
+</view>

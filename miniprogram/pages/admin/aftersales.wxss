@@ -1,0 +1,28 @@
+.admin { padding: 24rpx; background: #f5f5f5; min-height: 100vh; box-sizing: border-box; }
+.header { padding: 8rpx 8rpx 20rpx; }
+.h-title { font-size: 36rpx; font-weight: 700; color: #222; }
+
+.list { display: flex; flex-direction: column; }
+.as-card { background: #fff; border-radius: 18rpx; padding: 24rpx; margin-bottom: 20rpx; box-shadow: 0 6rpx 20rpx rgba(0,0,0,0.04); }
+
+.ac-head { display: flex; justify-content: space-between; align-items: center; }
+.ac-no { font-size: 25rpx; color: #888; }
+.ac-amount { font-size: 30rpx; font-weight: 700; color: #fa5151; }
+
+.ac-reason { display: flex; align-items: center; margin-top: 16rpx; }
+.tag { font-size: 22rpx; color: #07c160; background: #eafaf0; padding: 4rpx 16rpx; border-radius: 20rpx; margin-right: 14rpx; }
+.reason { font-size: 28rpx; color: #333; font-weight: 600; }
+.ac-desc { font-size: 25rpx; color: #666; margin-top: 12rpx; line-height: 1.5; }
+
+.ac-items { margin-top: 16rpx; border-top: 1rpx solid #f2f2f2; padding-top: 12rpx; }
+.ac-item { display: flex; align-items: center; padding: 8rpx 0; }
+.ac-thumb { width: 64rpx; height: 64rpx; border-radius: 10rpx; background: #f2f2f2; margin-right: 14rpx; flex-shrink: 0; }
+.ac-name { flex: 1; font-size: 26rpx; color: #444; }
+.ac-qty { font-size: 24rpx; color: #999; }
+
+.ac-ops { display: flex; justify-content: flex-end; gap: 20rpx; margin-top: 20rpx; }
+.btn { min-width: 150rpx; text-align: center; padding: 18rpx 0; border-radius: 40rpx; font-size: 28rpx; }
+.btn.ghost { background: #f3f3f3; color: #666; }
+.btn.primary { background: #07c160; color: #fff; }
+
+.empty { text-align: center; color: #999; padding: 80rpx 0; font-size: 28rpx; }

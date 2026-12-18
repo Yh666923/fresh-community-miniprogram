@@ -1,0 +1,28 @@
+<view class="addr-edit">
+  <view class="form card">
+    <view class="f-row">
+      <text class="label">收货人</text>
+      <input class="input" placeholder="请输入姓名" value="{{receiver}}" data-field="receiver" bindinput="onInput" />
+    </view>
+    <view class="f-row">
+      <text class="label">手机号</text>
+      <input class="input" placeholder="请输入手机号" value="{{phone}}" data-field="phone" bindinput="onInput" type="number" maxlength="11" />
+    </view>
+    <view class="f-row">
+      <text class="label">地区</text>
+      <input class="input" placeholder="如：北京市朝阳区" value="{{region}}" data-field="region" bindinput="onInput" />
+    </view>
+    <view class="f-row">
+      <text class="label">详细</text>
+      <input class="input" placeholder="街道/小区/门牌" value="{{detail}}" data-field="detail" bindinput="onInput" />
+    </view>
+    <view class="f-row">
+      <text class="label">设为默认</text>
+      <switch checked="{{isDefault}}" color="#07c160" bindchange="onDefault" />
+    </view>
+  </view>
+
+  <view class="save-bar">
+    <view class="save-btn btn-primary" bindtap="onSave">保存</view>
+  </view>
+</view>

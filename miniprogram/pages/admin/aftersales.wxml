@@ -1,0 +1,32 @@
+<view class="admin">
+  <view class="header"><view class="h-title">售后处理（{{list.length}}）</view></view>
+
+  <view class="list" wx:if="{{list.length}}">
+    <view class="as-card" wx:for="{{list}}" wx:key="orderNo">
+      <view class="ac-head">
+        <text class="ac-no" data-no="{{item.orderNo}}" bindtap="goOrder">订单 {{item.orderNo}}</text>
+        <text class="ac-amount">¥{{item.totalAmount}}</text>
+      </view>
+
+      <view class="ac-reason">
+        <text class="tag">{{item.typeLabel}}</text>
+        <text class="reason">{{item.reason}}</text>
+      </view>
+      <view class="ac-desc" wx:if="{{item.desc}}">描述：{{item.desc}}</view>
+
+      <view class="ac-items">
+        <view class="ac-item" wx:for="{{item.items}}" wx:for-item="g" wx:key="goodsName">
+          <image class="ac-thumb" src="{{g.image}}" mode="aspectFill" lazy-load="true" />
+          <text class="ac-name">{{g.goodsName}}</text>
+          <text class="ac-qty">x{{g.quantity}}</text>
+        </view>
+      </view>
+
+      <view class="ac-ops">
+        <view class="btn ghost" data-no="{{item.orderNo}}" catchtap="reject">驳回</view>
+        <view class="btn primary" data-no="{{item.orderNo}}" catchtap="approve">同意退款</view>
+      </view>
+    </view>
+  </view>
+  <view class="empty" wx:else>暂无待处理的售后</view>
+</view>

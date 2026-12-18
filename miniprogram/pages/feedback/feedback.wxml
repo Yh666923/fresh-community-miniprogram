@@ -1,0 +1,23 @@
+<view class="fb-page">
+  <!-- 提交 -->
+  <view class="card">
+    <view class="sec-title">反馈类型</view>
+    <view class="chips">
+      <view class="chip {{type === item ? 'active' : ''}}" wx:for="{{types}}" wx:key="*this" data-t="{{item}}" bindtap="pickType">{{item}}</view>
+    </view>
+    <textarea class="content" value="{{content}}" bindinput="onInput" maxlength="300" placeholder="请描述你的需求或遇到的问题" />
+    <button class="submit-btn btn-primary" loading="{{submitting}}" bindtap="submit">提交反馈</button>
+  </view>
+
+  <!-- 我的反馈 -->
+  <view class="sec-title mine">我的反馈（{{list.length}}）</view>
+  <view class="card fb-item" wx:for="{{list}}" wx:key="id">
+    <view class="fb-head">
+      <text class="fb-type">{{item.type}}</text>
+      <text class="fb-status {{item.status === 'handled' ? 'done' : ''}}">{{item.status === 'handled' ? '已处理' : '待处理'}}</text>
+    </view>
+    <view class="fb-content">{{item.content}}</view>
+    <view class="fb-reply" wx:if="{{item.reply}}">客服回复：{{item.reply}}</view>
+  </view>
+  <view class="empty" wx:if="{{list.length === 0}}">还没有反馈记录</view>
+</view>

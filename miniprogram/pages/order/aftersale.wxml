@@ -1,0 +1,40 @@
+<view class="as-page">
+  <!-- 订单摘要 -->
+  <view class="card order-brief" wx:if="{{order}}">
+    <view class="ob-no">订单号：{{order.orderNo}}</view>
+    <view class="ob-items">
+      <view class="ob-item" wx:for="{{order.items}}" wx:key="goodsName">
+        <image class="ob-thumb" src="{{item.image}}" mode="aspectFill" lazy-load="true" />
+        <view class="ob-name">{{item.goodsName}}</view>
+        <view class="ob-qty">x{{item.quantity}}</view>
+      </view>
+    </view>
+    <view class="ob-total">实付：<text class="price">{{order.totalAmount}}</text></view>
+  </view>
+
+  <!-- 售后类型 -->
+  <view class="card">
+    <view class="sec-title">售后类型</view>
+    <view class="chips">
+      <view class="chip {{type === item.key ? 'active' : ''}}" wx:for="{{types}}" wx:key="key" data-key="{{item.key}}" bindtap="pickType">{{item.label}}</view>
+    </view>
+  </view>
+
+  <!-- 售后原因 -->
+  <view class="card">
+    <view class="sec-title">售后原因 <text class="req">*</text></view>
+    <view class="chips">
+      <view class="chip {{reason === item ? 'active' : ''}}" wx:for="{{reasons}}" wx:key="*this" data-r="{{item}}" bindtap="pickReason">{{item}}</view>
+    </view>
+  </view>
+
+  <!-- 问题描述 -->
+  <view class="card">
+    <view class="sec-title">问题描述（选填）</view>
+    <textarea class="desc" value="{{desc}}" bindinput="onDesc" maxlength="200" placeholder="请补充说明，便于客服更快处理" />
+  </view>
+
+  <view class="submit-wrap">
+    <button class="submit-btn btn-primary" loading="{{submitting}}" bindtap="submit">提交申请</button>
+  </view>
+</view>

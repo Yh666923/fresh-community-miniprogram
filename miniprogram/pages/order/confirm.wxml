@@ -1,0 +1,78 @@
+<view class="confirm">
+  <!-- 收货地址 -->
+  <view class="addr card" bindtap="chooseAddress">
+    <block wx:if="{{address}}">
+      <view class="addr-top">
+        <text class="name">{{address.receiver}}</text>
+        <text class="phone">{{address.phone}}</text>
+        <text class="default" wx:if="{{address.isDefault}}">默认</text>
+      </view>
+      <view class="addr-detail">{{address.region}} {{address.detail}}</view>
+    </block>
+    <view wx:else class="addr-empty">+ 选择收货地址</view>
+    <view class="arrow">›</view>
+  </view>
+
+  <!-- 商品清单 -->
+  <view class="goods card">
+    <view class="g-item" wx:for="{{items}}" wx:key="goodsId">
+      <image src="{{item.image}}" class="g-thumb" mode="aspectFill" lazy-load="true" />
+      <view class="g-info">
+        <view class="g-name">{{item.goodsName}}</view>
+        <view class="g-spec" wx:if="{{item.spec && item.spec !== '默认'}}">{{item.spec}}</view>
+        <view class="g-row">
+          <text class="price">{{item.price}}</text>
+          <text class="g-qty">x{{item.quantity}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 优惠券 -->
+  <view class="row-line card" bindtap="chooseCoupon">
+    <text class="lbl">优惠券</text>
+    <text class="right">{{selectedCoupon ? ('已减 ' + selectedCoupon.amount) : '请选择'}} ›</text>
+  </view>
+
+  <!-- 配送时间 -->
+  <view class="row-line card">
+    <text class="lbl">配送时间</text>
+    <view class="deliver-opts">
+      <text class="do {{deliveryTime === item ? 'active' : ''}}" wx:for="{{deliveryOptions}}" wx:key="*this" data-i="{{index}}" bindtap="onDelivery">{{item}}</text>
+    </view>
+    <view class="slot-pick" wx:if="{{deliveryTime === '指定时段'}}">
+      <view class="pick-line" bindtap="openSlotModal">
+        <text class="pick-lbl">配送时段</text>
+        <text class="pick-val {{selectedSlotLabel ? '' : 'ph'}}">{{selectedSlotLabel || '请选择时段'}} ›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="row-line card">
+    <text class="lbl">备注</text>
+    <input class="remark" placeholder="如有要求请留言" value="{{remark}}" bindinput="onRemark" />
+  </view>
+
+  <view class="bottom-bar">
+    <view class="total">应付：<text class="price">{{payAmount}}</text></view>
+    <view class="submit btn-primary" bindtap="onSubmit">提交订单</view>
+  </view>
+
+  <!-- 选择配送时段 底部弹层 -->
+  <view class="slot-mask {{showSlotModal ? 'show' : ''}}" bindtap="closeSlotModal"></view>
+  <view class="slot-sheet {{showSlotModal ? 'show' : ''}}">
+    <view class="slot-header">
+      <text class="slot-title">选择配送时段</text>
+      <text class="slot-close" bindtap="closeSlotModal">×</text>
+    </view>
+    <scroll-view scroll-y class="slot-list">
+      <view class="slot-item {{selectedSlot === item.value ? 'active' : ''}}" wx:for="{{timeSlots}}" wx:key="value" data-idx="{{index}}" bindtap="onPickSlot">
+        <text class="slot-item-text">{{item.label}}</text>
+        <text class="slot-check" wx:if="{{selectedSlot === item.value}}">✓</text>
+      </view>
+      <view class="slot-empty" wx:if="{{timeSlots.length === 0}}">今日/明日暂无可选时段</view>
+    </scroll-view>
+    <view class="slot-tips">配送员将尽可能在所选时段内送达，具体以实际配送为准。</view>
+  </view>
+</view>

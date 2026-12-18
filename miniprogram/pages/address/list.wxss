@@ -1,0 +1,12 @@
+.addr-list { padding: 20rpx; }
+.addr-item { margin-bottom: 20rpx; position: relative; }
+.a-top { display: flex; align-items: center; }
+.a-name { font-size: 30rpx; font-weight: 600; }
+.a-phone { font-size: 26rpx; color: #666; margin-left: 20rpx; }
+.a-default { background: #07c160; color: #fff; font-size: 20rpx; padding: 2rpx 10rpx; border-radius: 6rpx; margin-left: 16rpx; }
+.a-detail { font-size: 26rpx; color: #666; margin-top: 12rpx; }
+.a-ops { position: absolute; right: 24rpx; bottom: 24rpx; display: flex; }
+.op { font-size: 24rpx; color: #999; margin-left: 30rpx; }
+
+.add-bar { padding: 30rpx 10rpx; }
+.add-btn { height: 84rpx; line-height: 84rpx; border-radius: 42rpx; font-size: 30rpx; }

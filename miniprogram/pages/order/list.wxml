@@ -1,0 +1,35 @@
+<view class="order-list">
+  <view class="tabs">
+    <view class="tab {{current === item.key ? 'active' : ''}}" wx:for="{{tabs}}" wx:key="key" data-key="{{item.key}}" bindtap="switchTab">
+      {{item.label}}
+    </view>
+  </view>
+
+  <view class="list">
+    <view class="order card" wx:for="{{list}}" wx:key="orderNo" data-no="{{item.orderNo}}" bindtap="goDetail">
+      <view class="o-head">
+        <text class="o-no">订单号：{{item.orderNo}}</text>
+        <text class="o-status">{{item.statusText}}</text>
+      </view>
+      <view class="o-item" wx:for="{{item.items}}" wx:for-item="g" wx:key="goodsName">
+        <image src="{{g.image}}" class="o-thumb" mode="aspectFill" lazy-load="true" />
+        <view class="o-info">
+          <view class="o-name">{{g.goodsName}}</view>
+          <view class="o-price"><text class="price">{{g.price}}</text> x{{g.quantity}}</view>
+        </view>
+      </view>
+      <view class="o-foot">
+        <text class="o-total">共 {{item.totalQuantity || item.items.length}} 件，合计：<text class="price">{{item.totalAmount}}</text></text>
+        <view class="o-actions">
+          <view wx:if="{{item.status === 'pending_payment'}}" class="btn btn-ghost" data-no="{{item.orderNo}}" catchtap="onCancel">取消</view>
+          <view wx:if="{{item.status === 'pending_payment'}}" class="btn btn-primary" data-no="{{item.orderNo}}" catchtap="onPay">去支付</view>
+          <view wx:if="{{item.status === 'paid' || item.status === 'shipped'}}" class="btn btn-primary" data-no="{{item.orderNo}}" catchtap="onConfirm">确认收货</view>
+          <view wx:if="{{item.status === 'completed'}}" class="btn btn-ghost" data-no="{{item.orderNo}}" catchtap="onAftersale">申请售后</view>
+          <view class="btn btn-link" data-no="{{item.orderNo}}" catchtap="goDetail">查看详情</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <empty wx:if="{{list.length === 0}}" text="暂无相关订单"></empty>
+</view>

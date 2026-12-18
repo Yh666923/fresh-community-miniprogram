@@ -1,0 +1,111 @@
+.coupon-page { padding: 20rpx; min-height: 100vh; }
+
+/* ============ Tabs ============ */
+.tabs {
+  display: flex;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 8rpx;
+  margin-bottom: 24rpx;
+}
+.tab {
+  flex: 1;
+  text-align: center;
+  line-height: 68rpx;
+  font-size: 27rpx;
+  color: #666;
+  border-radius: 12rpx;
+}
+.tab.active {
+  background: linear-gradient(135deg, #07c160, #3fd07e);
+  color: #fff;
+  font-weight: 500;
+}
+
+/* ============ 券票 ============ */
+.ticket {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+.ticket.used { opacity: 0.55; }
+.ticket.soldout { opacity: 0.6; }
+
+.t-left {
+  width: 200rpx;
+  flex-shrink: 0;
+  padding: 28rpx 0;
+  text-align: center;
+  background: linear-gradient(135deg, #ff7a45, #fa3534);
+  color: #fff;
+  position: relative;
+}
+/* 券的锯齿圆点（左半） */
+.t-left::before, .t-left::after {
+  content: '';
+  position: absolute;
+  right: -14rpx;
+  width: 28rpx;
+  height: 28rpx;
+  border-radius: 50%;
+  background: #f5f5f5;
+}
+.t-left::before { top: -14rpx; }
+.t-left::after { bottom: -14rpx; }
+
+.t-amount { font-size: 56rpx; font-weight: 700; line-height: 1.1; }
+.t-unit { font-size: 26rpx; font-weight: 500; margin-right: 4rpx; }
+.t-cond { font-size: 20rpx; opacity: 0.92; margin-top: 8rpx; }
+
+.t-mid {
+  flex: 1;
+  padding: 24rpx 20rpx;
+  min-width: 0;
+  border-right: 2rpx dashed #eee;
+}
+.t-name { font-size: 28rpx; font-weight: 600; color: #333; }
+.t-valid { font-size: 21rpx; color: #999; margin-top: 10rpx; }
+
+.t-right {
+  width: 150rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.t-btn {
+  min-width: 104rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  text-align: center;
+  border-radius: 28rpx;
+  font-size: 24rpx;
+  background: linear-gradient(135deg, #ff7a45, #fa3534);
+  color: #fff;
+  padding: 0 18rpx;
+}
+.t-btn.owned {
+  background: #f2f2f2;
+  color: #999;
+}
+.t-btn.disabled {
+  background: #f2f2f2;
+  color: #bbb;
+}
+.t-btn.use {
+  background: linear-gradient(135deg, #07c160, #3fd07e);
+}
+
+/* ============ 使用说明 ============ */
+.tips {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-top: 12rpx;
+}
+.tips-title { font-size: 26rpx; font-weight: 600; color: #333; margin-bottom: 14rpx; }
+.tips-item { font-size: 23rpx; color: #999; line-height: 1.9; }

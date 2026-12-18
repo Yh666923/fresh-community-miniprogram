@@ -1,0 +1,44 @@
+/* 全局公共样式：统一主题色、字体、按钮、间距 */
+page {
+  --primary: #07c160;
+  --primary-dark: #06a050;
+  --price: #fa3534;
+  --text: #333333;
+  --text-light: #999999;
+  --bg: #f5f5f5;
+  background-color: #f5f5f5;
+  font-size: 28rpx;
+  color: #333333;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+view, text, image { box-sizing: border-box; }
+
+.container { padding: 20rpx; }
+
+/* 主按钮 */
+.btn-primary {
+  background: #07c160; color: #fff; border-radius: 40rpx; font-size: 30rpx;
+  text-align: center; line-height: 80rpx;
+}
+.btn-primary.disabled { background: #b2e6c6; }
+.btn-ghost {
+  background: #fff; color: #07c160; border: 1rpx solid #07c160; border-radius: 40rpx;
+  text-align: center; line-height: 76rpx; font-size: 28rpx;
+}
+
+/* 卡片 */
+.card {
+  background: #fff; border-radius: 16rpx; padding: 24rpx; margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+
+/* 价格 */
+.price { color: #fa3534; font-weight: 600; }
+.price::before { content: "¥"; font-size: 22rpx; }
+
+/* 标题栏 */
+.page-title { font-size: 34rpx; font-weight: 600; padding: 20rpx; }
+
+/* 空行 */
+.line { height: 1rpx; background: #eee; }

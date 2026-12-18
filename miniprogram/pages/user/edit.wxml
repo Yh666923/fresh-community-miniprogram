@@ -1,0 +1,57 @@
+<view class="edit-page">
+  <!-- 头像 -->
+  <view class="card">
+    <view class="sec-title">选择头像</view>
+    <view class="avatar-grid">
+      <view class="av {{form.avatarUrl === item ? 'active' : ''}}" wx:for="{{avatars}}" wx:key="*this"
+            data-url="{{item}}" bindtap="pickAvatar" hover-class="av-hover">
+        <image class="av-img" src="{{item}}" mode="aspectFill" />
+        <text class="av-check" wx:if="{{form.avatarUrl === item}}">✓</text>
+      </view>
+    </view>
+
+    <button class="choose-avatar" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+      📷 从微信头像 / 相册选择
+    </button>
+    <view class="hint">点上方任意头像即可选用，或点上面的按钮从相册选一张</view>
+  </view>
+
+  <!-- 基本信息 -->
+  <view class="card">
+    <view class="sec-title">基本信息</view>
+
+    <view class="row">
+      <text class="label">账号</text>
+      <text class="value muted">{{username || '—'}}</text>
+    </view>
+
+    <view class="row">
+      <text class="label">昵称</text>
+      <input class="input" value="{{form.nickname}}" bindinput="onNick" maxlength="20" placeholder="请输入昵称" />
+    </view>
+
+    <view class="row">
+      <text class="label">性别</text>
+      <view class="genders">
+        <view class="g {{form.gender === item.v ? 'active' : ''}}" wx:for="{{genders}}" wx:key="v" data-v="{{item.v}}" bindtap="pickGender">{{item.l}}</view>
+      </view>
+    </view>
+
+    <view class="row">
+      <text class="label">生日</text>
+      <picker mode="date" value="{{form.birthday}}" end="{{today}}" bindchange="onBirthday">
+        <view class="picker {{form.birthday ? '' : 'ph'}}">{{form.birthday || '请选择'}}</view>
+      </picker>
+    </view>
+
+    <view class="row" bindtap="editPhone">
+      <text class="label">手机号</text>
+      <text class="value {{phone ? '' : 'muted'}}">{{phone || '未绑定'}}</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <view class="save-wrap">
+    <button class="save-btn btn-primary" loading="{{saving}}" bindtap="save">保存</button>
+  </view>
+</view>
